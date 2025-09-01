@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INTERPOL: CYBER CELL - MOST WANTED PROFILE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Roboto+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="expanded-styles.css">
+    <link rel="stylesheet" href="expanded-styles-part2.css">
+    <link rel="stylesheet" href="map-styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/photo-sphere-viewer@4/dist/photo-sphere-viewer.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/photo-sphere-viewer@4/dist/photo-sphere-viewer.min.css">
+    <!-- Leaflet Map Library -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div class="noise-overlay"></div>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <div class="logo-container">
+                <div class="interpol-logo">INTERPOL</div>
+                <div class="division">Top Secret</div>
+            </div>
+            <h1 class="title">MOST WANTED PROFILE</h1>
+            <div class="tagline">CRIME: OBSESSION BEYOND BOUNDARIES</div>
+            <div class="security-level">SECURITY LEVEL: ALPHA</div>
+        </header>
+
+        <!-- Suspect Profile (Hero Section) -->
+        <section class="suspect-profile">
+            <div class="profile-container">
+                <div class="profile-image">
+                    <video id="suspect-video" autoplay loop muted>
+                        <source src="img/IMG_0591.MP4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+                <div class="profile-details">
+                    <h2 class="name">Adnan Said</h2>
+                    <div class="codename">Codename: "addupapa"</div>
+                    <div class="status warning">⚠️ Status: Armed & Dangerous</div>
+                    <div class="reward">💰 Reward: $50 Million (Alive or Dead)</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Identity & Forensics -->
+        <section class="identity-forensics">
+            <h2 class="section-title">Identity & Forensics</h2>
+            <div class="section-content">
+                <div class="biometrics">
+                    <h3>Biometrics</h3>
+                    <div class="biometric-data">
+                        <div class="fingerprint">
+                            <h4>Fingerprint Scan</h4>
+                            <div class="scan-graphic" id="fingerprint-scan">
+                                <video src="img/fingerprint.mp4" autoplay loop muted playsinline style="width:100%;height:100%;object-fit:cover;display:block;"></video>
+                                <div class="scan-line"></div>
+                            </div>
+                        </div>
+                        <div class="retina-scan">
+                            <h4>Retina Scan</h4>
+                            <div class="scan-graphic" id="retina-scan">
+                                <img src="img/eyeris.jpg" alt="Retina Scan" style="width:100%;height:100%;object-fit:cover;display:block;">
+                                <div class="scan-line horizontal"></div>
+                            </div>
+                        </div>
+                        <div class="dna-match">
+                            <h4>DNA Match Code</h4>
+                            <div class="dna-code" id="dna-code">
+                                0xA7F3D921B8C4E605F9D2A1B8C7E3F5D9
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="personal-details">
+                    <h3>Personal Details</h3>
+                    <ul class="details-list">
+                        <li><span class="detail-label">Age:</span> 10</li>
+                        <li><span class="detail-label">Nationality:</span> Malabar side of india</li>
+                        <li><span class="detail-label">Known Aliases:</span> "Pirate King Fanatic", "Gear Fifth Phantom"</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Last Known Location -->
+        <section class="last-known-location">
+            <h2 class="section-title">Last Known Location</h2>
+            <div class="section-content">
+                <div class="scene-photo">
+                    <div class="photo-frame">
+                        <div class="photo-placeholder">Scene Photo: Dressed as Luffy at anime convention</div>
+                    </div>
+                </div>
+                <div class="location-details">
+                    <div class="location-pin">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" fill="#FF004D"/>
+                        </svg>
+                        Tokyo Anime Expo 2025, Hall 3
+                    </div>
+                    <div class="timestamp">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8 8z" fill="#00FFF7"/>
+                            <path d="M12.5 7H11v6l5.25 3.15.75-1.23-4.5-2.67z" fill="#00FFF7"/>
+                        </svg>
+                        2025-04-01 | 13:37 PM JST
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Charges & Crime Script -->
+        <section class="charges-crime">
+            <h2 class="section-title">Charges & Crime Script</h2>
+            <div class="section-content">
+                <div class="official-charges">
+                    <h3>⚖️ Official Charges</h3>
+                    <div class="crime-code">Crime Code: 114.3B - Multimedia Terrorism & Cultural Hijacking</div>
+                    <div class="accusations">
+                        <h4>The suspect is accused of:</h4>
+                        <ul class="accusation-list">
+                            <li>Illegally streaming 1000+ episodes of One Piece simultaneously across public LED billboards in 12 countries.</li>
+                            <li>Causing mass disruptions with an AI-generated Gear 5 hallucination filter released via VR headsets.</li>
+                            <li>Creating a pirate-themed Doomsday cult known as "The Thousand Sunny Truthers".</li>
+                            <li>Hacking Interpol systems to replace Most Wanted entries with One Piece characters.</li>
+                        </ul>
+                    </div>
+                    <div class="punishable-under">
+                        <h4>Punishable Under:</h4>
+                        <ul class="punishment-list">
+                            <li>UN Cyber Crimes Convention Article IX</li>
+                            <li>International Fanaticism Suppression Act (IFSA 2044)</li>
+                            <li>Cultural Extremism Clause 7.1b</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Surveillance & Evidence Logs -->
+        <section class="surveillance-evidence">
+            <h2 class="section-title">Surveillance & Evidence Logs</h2>
+            <div class="section-content">
+                <div class="surveillance-timeline">
+                    <h3>Surveillance Timeline</h3>
+                    <div class="timeline-slider">
+                        <div class="timeline-track">
+                            <div class="timeline-marker" style="left: 10%">2024-12-15</div>
+                            <div class="timeline-marker" style="left: 30%">2025-01-22</div>
+                            <div class="timeline-marker" style="left: 50%">2025-02-18</div>
+                            <div class="timeline-marker" style="left: 70%">2025-03-10</div>
+                            <div class="timeline-marker active" style="left: 90%">2025-04-01</div>
+                        </div>
+                        <input type="range" min="0" max="100" value="90" class="slider" id="timeline-slider">
+                    </div>
+                </div>
+                <div class="intercepted-comms">
+                    <h3>Intercepted Communications</h3>
+                    <div class="chat-log">
+                        <div class="chat-message">
+                            <span class="username">StrawHatFanatic99:</span>
+                            <span class="message">The operation is ready. All VR headsets are preloaded with the filter.</span>
+                        </div>
+                        <div class="chat-message">
+                            <span class="username">GearFifthPhantom:</span>
+                            <span class="message">Perfect. Remember our goal. I'm gonna be the Pirate King!</span>
+                        </div>
+                        <div class="chat-message">
+                            <span class="username">StrawHatFanatic99:</span>
+                            <span class="message">The Thousand Sunny Truthers are ready to deploy at your command.</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="holographic-map">
+                    <h3>Movement Pattern</h3>
+                    <div class="map-container" id="map-container">
+                        <div class="map-placeholder">Holographic Map with Movement Trail</div>
+                    </div>
+                </div>
+                <div class="real-map">
+                    <h3>Real-World Movement Tracking</h3>
+                    <div class="map-container" id="real-map-container">
+                        <div class="map-placeholder">Real Map with Movement Pattern</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Psychological Profile -->
+        <section class="psychological-profile">
+            <h2 class="section-title">Psychological Profile</h2>
+            <div class="section-content">
+                <div class="mental-note">
+                    <h3>Mental Note</h3>
+                    <div class="note-content">"Highly delusional. Believes he's inherited the Will of D."</div>
+                </div>
+                <div class="danger-level">
+                    <h3>Danger Level</h3>
+                    <div class="danger-meter">
+                        <span class="danger-dot active"></span>
+                        <span class="danger-dot active"></span>
+                        <span class="danger-dot active"></span>
+                        <span class="danger-dot active"></span>
+                        <span class="danger-dot active"></span>
+                        <span class="danger-label">5/5</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Case File Download Section -->
+        <section class="case-file-section">
+            <h2 class="section-title">Classified Case File</h2>
+            <div class="section-content">
+                <div class="case-file-download">
+                    <div class="case-file-header">
+                        <div class="case-file-title">INTERPOL CASE REPORT</div>
+                        <div class="case-file-id">FILE #OPC-1143</div>
+                    </div>
+                    <div class="case-file-description">
+                        Classified dossier containing suspect background, digital evidence logs, witness statements, and timeline of events. Authorized personnel only.
+                    </div>
+                    <button class="case-file-button" id="case-file-download-btn">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z" fill="#00FFF7"/>
+                        </svg>
+                        Download Case File #OPC-1143
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Evidence Locker Gallery -->
+        <section class="evidence-gallery-section">
+            <h2 class="section-title">Evidence Locker Gallery</h2>
+            <div class="section-content">
+                <div class="section-intro">
+                    Seized items and digital evidence recovered during investigation. Click items for detailed analysis.
+                </div>
+                <div class="evidence-gallery" id="evidence-gallery-container"></div>
+                <div id="evidence-modal-container"></div>
+            </div>
+        </section>
+
+        <!-- Live Bounty Tracker -->
+        <section class="bounty-tracker-section">
+            <h2 class="section-title">Live Bounty Tracker</h2>
+            <div class="section-content">
+                <div id="bounty-tracker-container"></div>
+            </div>
+        </section>
+
+        <!-- Suspect Network Map -->
+        <section class="network-map-section">
+            <h2 class="section-title">Suspect Network Map</h2>
+            <div class="section-content">
+                <div class="section-intro">
+                    Known associates and syndicate structure. Interactive visualization of suspect's criminal network.
+                </div>
+                <div id="network-map-container"></div>
+            </div>
+        </section>
+
+        <!-- Criminal Chat Logs -->
+        <section class="criminal-chat-section">
+            <h2 class="section-title">Intercepted Communications</h2>
+            <div class="section-content">
+                <div class="section-intro">
+                    Encrypted messages recovered from suspect's devices. Conversation between syndicate members.
+                </div>
+                <div id="criminal-chat-container"></div>
+            </div>
+        </section>
+
+        <!-- Declaration of Fanaticism -->
+        <section class="manifesto-section">
+            <h2 class="section-title">Recovered Manifesto</h2>
+            <div class="section-content">
+                <div class="section-intro">
+                    "Declaration of Fanaticism" - Text file recovered from suspect's device revealing delusional beliefs.
+                </div>
+                <div id="manifesto-container"></div>
+            </div>
+        </section>
+
+        <!-- Synthetic Voice Sample -->
+        <section class="voice-sample-section">
+            <h2 class="section-title">Voice Analysis</h2>
+            <div class="section-content">
+                <div class="section-intro">
+                    Audio recording of suspect. Hover or click to play sample.
+                </div>
+                <div id="voice-sample-container"></div>
+            </div>
+        </section>
+
+        <!-- Suspect Gear Loadout -->
+        <section class="gear-loadout-section">
+            <h2 class="section-title">Seized Equipment</h2>
+            <div class="section-content">
+                <div class="section-intro">
+                    Items confiscated during arrest operation. Technical analysis of suspect's tools.
+                </div>
+                <div id="gear-loadout-container"></div>
+            </div>
+        </section>
+
+        <!-- Surveillance Timeline and CCTV Footage -->
+        <section class="surveillance-section">
+            <h2 class="section-title">Surveillance Timeline</h2>
+            <div class="section-content">
+                <div class="section-intro">
+                    CCTV footage and surveillance timeline tracking suspect's movements across multiple locations.
+                </div>
+                <div id="surveillance-container" class="surveillance-container"></div>
+            </div>
+        </section>
+
+        <!-- Mock Interrogation Transcript -->
+        <section class="interrogation-section">
+            <h2 class="section-title">Interrogation Record</h2>
+            <div class="section-content">
+                <div class="section-intro">
+                    Transcript from initial questioning of suspect by Interpol Agent 14.
+                </div>
+                <div id="interrogation-container"></div>
+            </div>
+        </section>
+
+        <!-- Cyber Alert Feed -->
+        <section class="cyber-alert-section">
+            <h2 class="section-title">Interpol Cyber Alerts</h2>
+            <div class="section-content">
+                <div id="cyber-alert-container"></div>
+            </div>
+        </section>
+
+        <!-- Submit Tip Section -->
+        <section class="submit-tip">
+            <h2 class="section-title">Submit Anonymous Tip</h2>
+            <div class="section-content">
+                <form class="tip-form" id="tip-form">
+                    <div class="form-group">
+                        <label for="tip-info">Information</label>
+                        <textarea id="tip-info" placeholder="Enter any information about suspect..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="tip-location">Last Seen Location</label>
+                        <input type="text" id="tip-location" placeholder="City, Country">
+                    </div>
+                    <div class="form-group">
+                        <label for="tip-date">Date</label>
+                        <input type="date" id="tip-date">
+                    </div>
+                    <div class="form-group upload-group">
+                        <label for="tip-evidence">Upload Evidence</label>
+                        <div class="upload-area" id="upload-area">
+                            <div class="upload-icon">+</div>
+                            <div class="upload-text">Drag & drop files or click to upload</div>
+                        </div>
+                        <input type="file" id="tip-evidence" multiple style="display: none;">
+                    </div>
+                    <button type="submit" class="submit-button">Submit Anonymous Tip</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="interpol-footer">INTERPOL CYBER CELL</div>
+                <div class="classification">CLASSIFIED INFORMATION</div>
+                <div class="warning">UNAUTHORIZED ACCESS IS PUNISHABLE UNDER INTERNATIONAL LAW</div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Main script -->    
+    <script src="script.js"></script>
+    
+    <!-- Expanded content scripts -->    
+    <link rel="stylesheet" href="expanded-styles.css">
+    <link rel="stylesheet" href="expanded-styles-part2.css">
+    <script src="case-file-generator.js"></script>
+    <script src="evidence-gallery.js"></script>
+    <script src="bounty-tracker.js"></script>
+    <script src="network-map.js"></script>
+    <script src="criminal-chat.js"></script>
+    <script src="manifesto.js"></script>
+    <script src="voice-sample.js"></script>
+    <script src="cyber-alert.js"></script>
+    <script src="gear-loadout.js"></script>
+    <script src="interrogation-transcript.js"></script>
+    <script src="secure-access.js"></script>
+    <script src="holographic-map.js"></script>
+    <script src="real-map.js"></script>
+    <script src="surveillance-timeline.js"></script>
+    
+    <!-- Initialize expanded content -->    
+    <script>
+        // Use window.onload instead of DOMContentLoaded to ensure all scripts are loaded
+        window.onload = function() {
+            // Initialize secure access prompt
+            if (typeof initSecureAccess === 'function') {
+                initSecureAccess();
+            }
+            
+            // Initialize case file download
+            const caseFileBtn = document.getElementById('case-file-download-btn');
+            if (caseFileBtn) {
+                caseFileBtn.addEventListener('click', generateCaseFile);
+            }
+            
+            // Initialize all other components
+            if (typeof initEvidenceGallery === 'function') initEvidenceGallery();
+            if (typeof initBountyTracker === 'function') initBountyTracker();
+            if (typeof initNetworkMap === 'function') initNetworkMap();
+            if (typeof initCriminalChat === 'function') initCriminalChat();
+            if (typeof initManifesto === 'function') initManifesto();
+            if (typeof initVoiceSample === 'function') initVoiceSample();
+            if (typeof initCyberAlertFeed === 'function') initCyberAlertFeed();
+            if (typeof initGearLoadout === 'function') initGearLoadout();
+            if (typeof initHolographicMap === 'function') initHolographicMap();
+            if (typeof initSurveillanceTimeline === 'function') initSurveillanceTimeline();
+            
+            // Make sure interrogation transcript is initialized
+            console.log('About to initialize interrogation transcript');
+            if (typeof initInterrogationTranscript === 'function') {
+                initInterrogationTranscript();
+                console.log('Interrogation transcript initialization called');
+            } else {
+                console.error('initInterrogationTranscript function not found');
+            }
+        };
+    </script>
+</body>
+</html>

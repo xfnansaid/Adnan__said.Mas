@@ -1,0 +1,182 @@
+/* Styles for Real Map and Movement Pattern Visualization */
+
+/* Map container styling */
+#real-map-container {
+    margin-top: 15px;
+    position: relative;
+}
+
+#real-map {
+    box-shadow: 0 0 15px rgba(0, 255, 247, 0.3);
+    background-color: #0c0f1c;
+}
+
+/* Custom marker styling */
+.custom-map-marker {
+    background: transparent;
+}
+
+.marker-inner {
+    width: 10px;
+    height: 10px;
+    background-color: rgba(0, 255, 247, 0.8);
+    border-radius: 50%;
+    box-shadow: 0 0 8px rgba(0, 255, 247, 0.6);
+}
+
+.marker-inner.current {
+    width: 14px;
+    height: 14px;
+    background-color: rgba(255, 0, 77, 0.8);
+    box-shadow: 0 0 12px rgba(255, 0, 77, 0.6);
+}
+
+/* Pulse effect for current location */
+.pulse-ring {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    margin-left: -7px;
+    margin-top: -7px;
+    border-radius: 50%;
+    border: 3px solid rgba(255, 0, 77, 0.4);
+    animation: pulse 2s infinite;
+    box-sizing: border-box;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(0.5);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1.5);
+        opacity: 0;
+    }
+}
+
+/* Moving marker styling */
+.moving-marker-inner {
+    width: 8px;
+    height: 8px;
+    background-color: rgba(255, 255, 255, 0.9);
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+}
+
+/* Map popup styling */
+.leaflet-popup-content-wrapper {
+    background-color: rgba(12, 15, 28, 0.9);
+    color: #fff;
+    border-radius: 5px;
+    border: 1px solid rgba(0, 255, 247, 0.4);
+    box-shadow: 0 0 15px rgba(0, 255, 247, 0.3);
+}
+
+.leaflet-popup-tip {
+    background-color: rgba(12, 15, 28, 0.9);
+    border: 1px solid rgba(0, 255, 247, 0.4);
+}
+
+.map-popup h4 {
+    color: rgba(0, 255, 247, 0.9);
+    margin: 0 0 5px 0;
+    font-family: 'Orbitron', sans-serif;
+}
+
+.map-popup p {
+    margin: 5px 0;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 12px;
+}
+
+.map-popup p.current-location {
+    color: rgba(255, 0, 77, 0.9);
+    font-weight: bold;
+}
+
+/* Timeline slider styling */
+.map-timeline-slider {
+    position: relative;
+    margin-top: 15px;
+    padding: 20px 10px 10px;
+}
+
+.map-timeline-slider .timeline-track {
+    position: relative;
+    height: 20px;
+    margin-bottom: 10px;
+}
+
+.map-timeline-slider .timeline-marker {
+    position: absolute;
+    transform: translateX(-50%);
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.7);
+    font-family: 'Roboto Mono', monospace;
+    text-align: center;
+    transition: color 0.3s ease;
+}
+
+.map-timeline-slider .timeline-marker.active {
+    color: rgba(255, 0, 77, 0.9);
+    font-weight: bold;
+}
+
+.map-timeline-slider .map-slider {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 4px;
+    background: rgba(0, 255, 247, 0.2);
+    outline: none;
+    border-radius: 2px;
+}
+
+.map-timeline-slider .map-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: rgba(255, 0, 77, 0.8);
+    cursor: pointer;
+    box-shadow: 0 0 8px rgba(255, 0, 77, 0.6);
+}
+
+.map-timeline-slider .map-slider::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: rgba(255, 0, 77, 0.8);
+    cursor: pointer;
+    box-shadow: 0 0 8px rgba(255, 0, 77, 0.6);
+    border: none;
+}
+
+/* Leaflet attribution styling */
+.leaflet-control-attribution {
+    background-color: rgba(12, 15, 28, 0.7) !important;
+    color: rgba(255, 255, 255, 0.5) !important;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 8px;
+}
+
+.leaflet-control-attribution a {
+    color: rgba(0, 255, 247, 0.6) !important;
+}
+
+/* Leaflet zoom control styling */
+.leaflet-control-zoom {
+    border: 1px solid rgba(0, 255, 247, 0.4) !important;
+    background-color: rgba(12, 15, 28, 0.7) !important;
+}
+
+.leaflet-control-zoom a {
+    color: rgba(0, 255, 247, 0.8) !important;
+    background-color: transparent !important;
+}
+
+.leaflet-control-zoom a:hover {
+    color: #fff !important;
+    background-color: rgba(0, 255, 247, 0.2) !important;
+}
